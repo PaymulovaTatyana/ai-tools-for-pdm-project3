@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клевер Маркет · Диспетчер возвратов</title>
+<style>
+:root{--ink:#19212b;--muted:#535e6e;--line:#dee4eb;--page:#eef2f6;--paper:#fff;--nav:#17212e;--orange:#f8bd71;--green:#255542;--violet:#5f4896;--red:#8a363a;--blue:#254c75}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.55}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #975d18;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}
+.top{min-height:66px;background:var(--nav);color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 32px}.brand{font-weight:700;display:flex;gap:12px;align-items:center}.brand b{display:grid;place-items:center;width:33px;height:33px;background:var(--orange);color:var(--nav);border-radius:8px;font-size:21px}.role{display:flex;align-items:center;gap:12px;font-size:.88rem;color:#d8e1ed}.role select{border:1px solid #65717e;background:#273343;color:white;border-radius:7px;padding:7px 30px 7px 9px;max-width:145px}
+main{max-width:1580px;margin:auto;padding:27px 32px 44px}.intro{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:23px}.eyebrow{color:var(--muted);font-size:.83rem;font-weight:700;letter-spacing:.10em;text-transform:uppercase;margin-bottom:6px}.intro h1{font-size:clamp(2rem,4vw,3.15rem);font-weight:760}.counts{display:flex;flex-wrap:wrap;gap:6px;text-align:center}.count{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:.81rem;color:var(--muted);min-width:88px}.count strong{font-size:1.32rem;color:var(--ink);display:block;line-height:1.2}
+.workspace{display:grid;grid-template-columns:minmax(210px,260px) minmax(320px,1.46fr) minmax(285px,1fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}.head{padding:17px 18px;border-bottom:1px solid var(--line)}.head h2{font-size:1.15rem}.stack{display:grid;gap:14px}.body{padding:17px 18px}.group+.group{margin-top:18px}.muted{color:var(--muted)}.meta{font-size:.89rem;color:var(--muted)}.mono{font:600 .83rem/1.45 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.01em}.queue-tools{margin-top:11px}.queue-tools input{border:1px solid #bec9d4;border-radius:7px;padding:7px 9px;width:100%;font-size:.9rem}.case-list{max-height:calc(100vh - 278px);min-height:300px;overflow:auto;padding:6px}.case-row{width:100%;border:0;border-left:3px solid transparent;background:transparent;text-align:left;padding:10px 9px;display:grid;gap:4px;border-radius:6px;color:var(--ink)}.case-row:hover{background:#f0f4f8}.case-row[aria-current=true]{background:#fff1df;border-left-color:#aa6424}.case-row span:nth-child(2){font-size:.89rem;line-height:1.3}.case-row .meta{font-size:.78rem}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.state,.pill{font-size:.82rem;font-weight:670;background:#edf1f7;padding:4px 8px;border-radius:5px;display:inline-block;line-height:1.3}.pill.approve,.state.DECIDED{color:var(--green);background:#e4f2e9}.pill.deny{color:var(--red);background:#f9e8e8}.pill.more,.state.AWAITING_INFO{color:#69431a;background:#fff0d9}.pill.manual,.state.REVIEW{color:var(--violet);background:#eee8f8}.pill.duplicate{color:var(--blue);background:#e4eef8}
+.detail h2{font-size:clamp(1.42rem,2.2vw,2rem);margin:7px 0 8px}.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding:0 12px}.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:9px 7px;color:var(--muted);font-size:.88rem}.tabs button[aria-selected=true]{border-color:#ad692e;color:var(--ink);font-weight:700}.letter{background:#f4f6f9;border-left:3px solid #a6b6ca;padding:13px 15px;border-radius:0 7px 7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.reply{border-color:#ab713a;background:#fff6e8}.label{font-size:.9rem;font-weight:750;margin-bottom:7px}.small-head{font-size:1rem;margin-bottom:7px;font-weight:740}.reason{margin:9px 0;font-weight:590}.details{margin:0;padding-left:20px}.details li+li{margin-top:5px}.quotes{margin:0;padding:10px 13px;background:#f5f7fa;border-left:3px solid #aa9bc7;overflow-wrap:anywhere}.quote+.quote{margin-top:7px}.section-note{border:1px solid var(--line);background:#f8fafc;padding:10px 12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}.form label{display:block;font-size:.89rem;font-weight:650;margin-bottom:5px}.form select,.form textarea{border:1px solid #bec9d4;border-radius:7px;background:white;width:100%;padding:7px 8px;margin-bottom:8px}.button{border:1px solid #bec9d4;background:white;color:var(--ink);padding:8px 11px;border-radius:7px;font-size:.9rem;font-weight:650}.button.primary{background:var(--nav);color:white;border-color:var(--nav)}.button:hover:not(:disabled){box-shadow:0 0 0 2px #d7e0ea}.buttonbar{display:flex;gap:7px;flex-wrap:wrap}.result{border-left:3px solid #528b73;background:#eaf5ef;padding:10px 12px;border-radius:0 7px 7px 0}.error{background:#fbe6e7;color:#722325;padding:10px 14px;margin-bottom:14px;border:1px solid #e8aeb0;border-radius:8px}.error:empty{display:none}details+details{margin-top:6px}details summary{cursor:pointer;font-weight:640}details p{margin:7px 0 10px}.card-line+.card-line{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.code-row{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:.8rem;color:#314b65;background:#ebf1f8;border-radius:4px;padding:2px 6px}.state-block{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.flow{line-height:1.45}.flow+.flow{margin-top:9px}
+@media(max-width:1140px){main{padding-inline:18px}.top{padding-inline:18px}.workspace{grid-template-columns:minmax(180px,220px) minmax(250px,1.2fr) minmax(250px,1fr);gap:10px}.head,.body{padding:14px}}
+@media(max-width:920px){.workspace{grid-template-columns:200px minmax(0,1fr)}.right{grid-column:2}.detail{grid-column:2;grid-row:1}.queue{grid-row:1/3;position:sticky;top:12px}.case-list{max-height:calc(100vh - 130px)}}
+@media(max-width:610px){.workspace{grid-template-columns:1fr}.detail,.right,.queue{grid-column:auto;grid-row:auto;position:static}.case-list{max-height:175px;min-height:0}.intro{align-items:start;flex-direction:column}.top{gap:8px}.role label{display:none}}
+</style>
+<header class="top"><div class="brand"><b aria-hidden="true">К</b>Клевер Маркет</div><div class="role"><label for="role">Учебная роль</label><select id="role" aria-label="Учебная роль"><option value="manager">Менеджер</option><option value="client">Клиент</option></select></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Операции · обращения</p><h1>Диспетчер возвратов</h1></div><div class="counts" id="counts" aria-label="Статистика очереди"></div></section>
+<div class="error" id="notice" role="alert"></div>
+<div class="workspace">
+<aside class="panel queue"><div class="head"><h2>Очередь дел</h2><div class="queue-tools"><input id="filter" type="search" placeholder="Номер или тема" aria-label="Номер или тема обращения"></div></div><div id="queue" class="case-list"></div></aside>
+<section class="panel detail" id="detail" aria-label="Карточка дела"><div class="body">Загрузка карточки…</div></section>
+<aside class="stack right" id="right" aria-label="Материалы и решения"></aside>
+</div>
+</main>
+<script>
+const routes = {
+    RECOMMEND_APPROVE: ['Рекомендовать возврат','approve'], RECOMMEND_DENY: ['Рекомендовать отказ','deny'],
+    NEED_MORE_INFORMATION: ['Запросить сведения','more'], MANUAL_REVIEW: ['Ручная проверка','manual'],
+    DUPLICATE_OR_PROCESSED: ['Повторное обращение','duplicate']
+};
+const states = {OPEN:'Открыто',REVIEW:'На решении',AWAITING_INFO:'Ждёт уточнений',DECIDED:'Решение принято',PENDING:'На рассмотрении'};
+const categories = {APPAREL:'Одежда', PERSONAL_ELECTRONICS:'Персональная электроника', HOME_GOODS:'Товары для дома',
+    HIGH_VALUE_ELECTRONICS:'Дорогая электроника', KITCHEN_APPLIANCES:'Кухонная техника', WEARABLE_ELECTRONICS:'Носимая электроника'};
+const actions = {import:'Импорт',analyze:'Анализ',decide:'Решение',reply:'Уточнение',model_unavailable:'Модель недоступна'};
+const currency = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+const byId = (id) => document.getElementById(id);
+const escape = (value = '') => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const routeText = (route) => routes[route]?.[0] ?? route;
+const badge = (route) => '<span class="pill '+escape(routes[route]?.[1])+'">'+escape(routeText(route))+'</span>';
+const stateBadge = (state) => '<span class="state '+escape(state)+'">'+escape(states[state])+'</span>';
+const panel = (title,body) => '<section class="panel"><div class="head"><h2>'+title+'</h2></div><div class="body">'+body+'</div></section>';
+let role = 'manager', cases = [], record = null, tab = 'dialog', busy = false;
+let selection = new URLSearchParams(location.search).get('case');
+
+async function api(path, payload) {
+    const response = await fetch(path, payload === undefined ? {} : {
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Не удалось выполнить запрос.');
+    return result;
+}
+
+function renderQueue() {
+    const query = byId('filter').value.trim().toLowerCase();
+    const shown = cases.filter((item) => (item.id+' '+item.subject).toLowerCase().includes(query));
+    byId('queue').innerHTML = shown.map((item) =>
+        '<button class="case-row" data-case="'+escape(item.id)+'" aria-current="'+(item.id===selection)+'">' +
+        '<span class="mono">'+escape(item.id)+'</span><span>'+escape(item.subject)+'</span><span class="meta">'+escape(states[item.state])+'</span></button>'
+    ).join('') || '<div class="body muted">Дела не найдены.</div>';
+    const counters = [['Всего',cases.length],['Решено',cases.filter(x=>x.state==='DECIDED').length]];
+    if (role === 'manager') counters.splice(1,0,['На решении',cases.filter(x=>x.state==='REVIEW').length]);
+    counters.push(['Ждут ответа',cases.filter(x=>x.state==='AWAITING_INFO').length]);
+    byId('counts').innerHTML = counters.map(([name,count])=>'<div class="count"><strong>'+count+'</strong>'+name+'</div>').join('');
+}
+
+function dialog() {
+    let html = '<p class="label">Исходное письмо</p><div class="letter">'+escape(record.case.letter)+'</div>';
+    if (record.replies.length) html += record.replies.map((reply)=>
+        '<div class="group"><p class="label">Уточнение клиента · '+escape(reply.at.slice(0,10))+'</p><div class="letter reply">'+escape(reply.text)+'</div></div>').join('');
+    if (record.public_text) html += '<div class="group"><p class="label">Ответ в клиентском контуре</p><div class="letter">'+escape(record.public_text)+'</div></div>';
+    return html;
+}
+
+function orderTab() {
+    if (!record.order) return '<p class="muted">Заказ не найден.</p>';
+    const items = record.order.items.map((item)=>'<div class="card-line"><b>'+escape(item.name)+'</b><div class="meta">'
+        +escape(categories[item.category] || item.category)+' · '+escape(currency.format(item.price_rub))+'</div></div>').join('');
+    const history = record.history.map((item)=>'<div class="card-line"><b class="mono">'+escape(item.record_id)+'</b> '
+        +(item.authorization_reference ? '<span class="tag">'+escape(item.authorization_reference)+'</span>' : '')
+        +'<p>'+escape(item.summary)+'</p></div>').join('') || '<p class="muted">По заказу нет записей в стартовой истории.</p>';
+    return '<p class="label">Заказ '+escape(record.order.order_number)+' · доставлен '+escape(record.order.delivered_at)+'</p>'+items
+        +'<div class="group"><p class="label">История возвратов</p>'+history+'</div>';
+}
+
+function auditTab() {
+    return record.audit.map((item)=>'<div class="card-line"><div class="row"><b>'+escape(actions[item.action] || item.action)+'</b>'
+        +'<span class="meta">'+escape(item.at.slice(0,16).replace('T',' '))+' UTC</span></div>'
+        +'<p class="meta">'+escape(states[item.before] || 'Начало')+' → '+escape(states[item.after])+'</p>'
+        +(item.detail.route ? '<p>'+escape(routeText(item.detail.route))+'</p>' : '')
+        +(item.detail.rules ? '<p class="mono">'+escape(item.detail.rules.join(' · '))+'</p>' : '')+'</div>').join('');
+}
+
+function renderDetail() {
+    if (!record) return;
+    const sections = role === 'manager' ? {dialog:'Диалог',order:'Заказ и история',audit:'Журнал'} : {dialog:'Диалог'};
+    const buttons = Object.entries(sections).map(([key,label])=>'<button role="tab" aria-selected="'+(tab===key)+'" data-tab="'+key+'">'+label+'</button>').join('');
+    const content = tab === 'order' ? orderTab() : tab === 'audit' ? auditTab() : dialog();
+    byId('detail').innerHTML = '<div class="head"><div class="row"><span class="mono">'+escape(record.case.case_id)+'</span>'+stateBadge(record.state)+'</div>'
+        +'<h2>'+escape(record.case.subject)+'</h2><p class="meta">Заказ '+escape(record.case.order_number)+' · '+escape(record.case.opened_at.slice(0,10))+'</p></div>'
+        +'<div class="tabs" role="tablist">'+buttons+'</div><div class="body" role="tabpanel">'+content+'</div>';
+}
+
+function managerPanel() {
+    const a = record.analysis;
+    if (!a) return panel('Разбор обращения',
+        '<p class="muted group">Заказ, история и правила будут сверены перед рекомендацией.</p>'
+        +'<div class="buttonbar group"><button class="button primary" data-analyze="ollama">Разобрать с Ollama</button>'
+        +'<button class="button" data-analyze="rules">Только правила</button></div>');
+    const missing = a.missing.length ? '<div class="group"><p class="label">Не хватает сведений</p><ul class="details">'+a.missing.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul></div>' : '';
+    const related = a.duplicate ? '<div class="group section-note"><b>'+escape(a.duplicate.record_id)+'</b> · '
+        +escape(a.duplicate.summary)+' <span class="mono">'+escape(a.duplicate.authorization_reference)+'</span></div>' : '';
+    const origin = a.mode === 'rules' ? 'Проверка по правилам' : a.mode === 'model_checked' ? 'Ollama · маршрут подтверждён сервером' : 'Ollama · маршрут скорректирован сервером';
+    const proposed = a.mode === 'model_overridden' && a.model_route ? '<p class="meta">Предложение модели: '+escape(routeText(a.model_route))+'</p>' : '';
+    const tags = a.rule_ids.map(x=>'<span class="tag">'+escape(x)+'</span>').join('');
+    const facts = a.facts.map(x=>'<li>'+escape(x)+'</li>').join('');
+    const rules = Object.values(record.policy).map(item=>'<details><summary>'+escape(item.title)+'</summary><p>'+escape(item.body)+'</p><p class="meta">'+escape(item.file)+'</p></details>').join('');
+    const uncertainties = a.uncertain.length ? '<div class="group"><p class="label">Причины ручной проверки</p><ul class="details">'
+        +a.uncertain.map(item=>'<li>'+escape(item)+'</li>').join('')+'</ul></div>' : '';
+    const evidence = a.quotes.map(item=>'<p class="quote">«'+escape(item)+'»</p>').join('');
+    return panel('Рекомендация',
+        badge(a.route)+'<p class="reason">'+escape(a.reason)+'</p><p class="meta">'+origin+'</p>'+proposed+related+uncertainties+missing
+        +'<div class="group"><div class="code-row">'+tags+'</div><details><summary>Факты и выдержки</summary>'
+        +'<ul class="details">'+facts+'</ul><div class="group quotes">'+evidence+'</div></details><details><summary>Правила компании</summary>'
+        +rules+'</details></div>')
+        +panel('Черновик для клиента','<p class="section-note">'+escape(a.customer_draft)+'</p>')
+        +panel('Заметка менеджеру','<p class="section-note">'+escape(a.manager_note)+'</p>');
+}
+
+function decisionPanel() {
+    if (record.decision) return panel('Решение менеджера',badge(record.decision.route)
+        +(record.authorization ? '<p class="result group">Учебное разрешение <b class="mono">'+escape(record.authorization)+'</b></p>' : '')
+        +(record.decision.note ? '<p class="group">'+escape(record.decision.note)+'</p>' : ''));
+    if (!record.options?.length) return '';
+    return panel('Решение менеджера','<form id="decision-form" class="form"><label for="route">Выбранный маршрут</label>'
+        +'<select id="route" name="route">'+record.options.map(route=>'<option value="'+escape(route)+'">'+escape(routeText(route))+'</option>').join('')+'</select>'
+        +'<label for="note">Комментарий при изменении</label><textarea id="note" name="note" rows="2" maxlength="700"></textarea>'
+        +'<button class="button primary" type="submit">Сохранить решение</button></form>');
+}
+
+function renderRight() {
+    if (!record) return;
+    if (role === 'manager') {
+        const panels = managerPanel();
+        const decision = decisionPanel();
+        const marker = panels.indexOf('<section',1);
+        byId('right').innerHTML = marker < 0 ? panels+decision : panels.slice(0,marker)+decision+panels.slice(marker);
+    } else {
+        const body = record.public_text ? '<p class="section-note">'+escape(record.public_text)+'</p>'
+            : '<p class="muted">Менеджер рассматривает обращение.</p>';
+        const form = record.state === 'AWAITING_INFO'
+            ? '<form id="reply-form" class="form group"><label for="reply">Ваше уточнение</label><textarea id="reply" name="text" rows="4" required maxlength="1200"></textarea>'
+              +'<button class="button primary" type="submit">Добавить уточнение</button></form>' : '';
+        byId('right').innerHTML = panel('Статус обращения',body+form);
+    }
+}
+
+async function reload(selected=selection) {
+    const data = await api('/api/cases');
+    cases = data.cases;
+    role = data.role;
+    byId('role').value = role;
+    selection = cases.some(item=>item.id===selected) ? selected : cases[0]?.id;
+    if (!selection) return;
+    if (role === 'client') tab = 'dialog';
+    record = await api('/api/cases/'+selection);
+    if (new URLSearchParams(location.search).get('case') !== selection) {
+        history.replaceState(null,'','/?case='+encodeURIComponent(selection));
+    }
+    renderQueue();
+    renderDetail();
+    renderRight();
+}
+
+async function perform(operation) {
+    if (busy) return;
+    busy = true;
+    byId('notice').textContent = '';
+    const controls = [...document.querySelectorAll('button,select')];
+    controls.forEach(control=>control.disabled=true);
+    try { await operation(); }
+    catch (error) { byId('notice').textContent = error.message; }
+    finally { controls.forEach(control=>control.disabled=false); busy=false; }
+}
+
+byId('filter').addEventListener('input',renderQueue);
+byId('role').addEventListener('change',(event)=>perform(async ()=>{
+    await api('/api/role',{role:event.target.value});
+    tab = 'dialog';
+    await reload();
+}));
+document.addEventListener('click',(event)=>{
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.case) perform(async()=>{tab='dialog';await reload(button.dataset.case);});
+    if (button.dataset.tab) {tab=button.dataset.tab;renderDetail();}
+    if (button.dataset.analyze) perform(async()=>{
+        button.textContent = 'Идёт разбор…';
+        try { await api('/api/cases/'+selection+'/analyze',{version:record.version,mode:button.dataset.analyze}); }
+        finally { await reload(); }
+    });
+});
+document.addEventListener('submit',(event)=>{
+    if (!['decision-form','reply-form'].includes(event.target.id)) return;
+    event.preventDefault();
+    const fields = Object.fromEntries(new FormData(event.target));
+    const action = event.target.id==='decision-form' ? 'decide' : 'reply';
+    perform(async()=>{
+        await api('/api/cases/'+selection+'/'+action,{...fields,version:record.version});
+        await reload();
+    });
+});
+perform(()=>reload());
+</script>
+</html>
